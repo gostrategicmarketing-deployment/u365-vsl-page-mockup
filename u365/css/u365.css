@@ -159,3 +159,5 @@ html.u365-hosted .sticky{transition:none}
 .vsl-photo{width:100%;max-width:460px;height:auto;margin:0 auto 28px;border-radius:var(--r)}
 body:has(.vsl-photo){padding-bottom:0}
 body:has(.vsl-photo) footer{padding-bottom:36px}
+.vsl-name{margin:-8px 0 0}
+.lt .ticks li:before{border-color:#0B0B0B}
