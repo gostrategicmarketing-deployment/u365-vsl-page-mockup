@@ -161,3 +161,5 @@ body:has(.vsl-photo){padding-bottom:0}
 body:has(.vsl-photo) footer{padding-bottom:36px}
 .vsl-name{margin:-8px 0 0}
 .lt .ticks li:before{border-color:#0B0B0B}
+.testi video{aspect-ratio:4/5;margin-top:12px}
+.testi h3{margin-top:0}
