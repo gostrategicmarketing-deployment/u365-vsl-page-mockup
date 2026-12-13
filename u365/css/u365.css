@@ -163,3 +163,14 @@ body:has(.vsl-photo) footer{padding-bottom:36px}
 .lt .ticks li:before{border-color:#0B0B0B}
 .testi video{aspect-ratio:4/5;margin-top:12px}
 .testi h3{margin-top:0}
+
+/* 2026-12-13 fitness rewrite */
+.chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:14px 0 4px}
+.chips li{font:600 13px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:9px 12px;border-radius:999px}
+.ba{display:grid;grid-template-columns:1fr;gap:12px;margin:24px auto 18px;max-width:1000px}
+.ba figure{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid #d9d9d9;background:#fff}
+.ba img{display:block;width:100%;height:auto}
+.ba[data-collapsed="1"] figure:nth-child(n+5){display:none}
+@media(min-width:640px){.ba{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.ba{grid-template-columns:1fr 1fr 1fr}.ba[data-collapsed="1"] figure:nth-child(n+5){display:block}.ba[data-collapsed="1"] figure:nth-child(n+7){display:none}}
+.ba-more{margin:4px auto 0}
