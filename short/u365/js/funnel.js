@@ -167,13 +167,24 @@ function startApply(){
     bar.parentNode.style.visibility = '';
     steps.forEach(function(s,j){ s.classList.toggle('on', j === i); });
     bar.style.width = Math.round((i + 1) / steps.length * 100) + '%';
-    var labels = {owner:'Step 1 of 4', revenue:'Step 2 of 4', change:'Optional question', contact:'Step 3 of 4', calendar:'Step 4 of 4'};
+    var labels = {owner:'Step 1 of 5', revenue:'Step 2 of 5', change:'Optional question', contact:'Step 3 of 5', calendar:'Step 5 of 5'};
     var sc = root.querySelector('.stepcount'); if (sc) sc.textContent = labels[steps[i].dataset.step] || '';
     if (scroll){
       bringIntoView();
       var q = steps[i].querySelector('.q'); if (q){ q.setAttribute('tabindex','-1'); q.focus({preventScroll:true}); }
     }
     if (steps[i].dataset.step === 'calendar') buildCalendar();
+    if (steps[i].dataset.step === 'contact') contactPart(1);
+  }
+  // Contact details on two screens (Phil 2026-12-18): first name + email, then mobile and consent.
+  var cpart = 1;
+  function contactPart(n){
+    cpart = n;
+    root.querySelector('[data-cpart="1"]').hidden = n !== 1;
+    root.querySelector('[data-cpart="2"]').hidden = n !== 2;
+    var q = root.querySelector('[data-cq]'); if (q) q.textContent = n === 1 ? 'Almost done. Where should we send your call details?' : 'Last step. Your mobile.';
+    var sc = root.querySelector('.stepcount'); if (sc) sc.textContent = n === 1 ? 'Step 3 of 5' : 'Step 4 of 5';
+    bar.style.width = Math.round((n === 1 ? 3 : 4) / 5 * 100) + '%';
   }
   function notYet(reason){
     answers.not_yet = reason; sset('u365_app', answers);
@@ -199,6 +210,7 @@ function startApply(){
     }
     if (e.target.closest('.skip')){ answers.change = 'skipped'; sset('u365_app', answers); return show(idx + 1, true); }
     if (e.target.closest('.restart')){ delete answers.not_yet; root.querySelectorAll('.opt.sel').forEach(function(x){ x.classList.remove('sel'); x.setAttribute('aria-pressed','false'); }); return show(0, true); }
+    if (e.target.closest('.back') && steps[idx].dataset.step === 'contact' && cpart === 2) return contactPart(1);
     if (e.target.closest('.back') && idx > 0) show(idx - 1, true);
   });
 
@@ -209,6 +221,7 @@ function startApply(){
     var phone = f.phone.value.replace(/\D/g,'');
     if (!f.first.value.trim()) return err.textContent = 'Add your first name.';
     if (!/^\S+@\S+\.\S+$/.test(f.email.value)) return err.textContent = 'Check your email address.';
+    if (cpart === 1){ err.textContent = ''; contactPart(2); f.phone.focus(); return; }
     if (phone.length < 10) return err.textContent = 'Add a mobile number so we can confirm your call.';
     err.textContent = '';
     answers.first = f.first.value.trim(); answers.email = f.email.value.trim(); answers.phone = f.phone.value.trim(); answers.sms = f.sms.checked;

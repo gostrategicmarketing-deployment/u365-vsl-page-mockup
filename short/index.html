@@ -26,7 +26,7 @@
   
   <div id="apply" class="appshell appbox">
     <div class="eyebrow center">A few quick questions and your contact details, then pick a time for your call.</div>
-    <p class="stepcount" aria-live="polite">Step 1 of 4</p>
+    <p class="stepcount" aria-live="polite">Step 1 of 5</p>
     <div class="progress" aria-hidden="true"><i></i></div>
 
     <div class="step" data-step="owner">
@@ -62,14 +62,20 @@
     </div>
 
     <div class="step" data-step="contact">
-      <p class="q">Last step. Where should we send your call details?</p>
+      <p class="q" data-cq>Almost done. Where should we send your call details?</p>
       <form id="contact-form" novalidate>
+        <div data-cpart="1">
         <label class="f" for="first">First name</label><input class="in" id="first" name="first" autocomplete="given-name">
         <label class="f" for="email">Email</label><input class="in" id="email" name="email" type="email" autocomplete="email">
+        <button class="btn block" type="submit">Next</button>
+        </div>
+        <div data-cpart="2" hidden>
         <label class="f" for="phone">Mobile</label><input class="in" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        <p class="micro" style="margin:6px 0 0">So we can text you to confirm your call.</p>
         <label class="consent"><input type="checkbox" name="sms"><span>Text me about my call. By checking this box you agree to receive texts from Unstoppable 365 about your consultation. Msg and data rates may apply. Reply STOP to opt out.</span></label>
         <button class="btn block" type="submit">Pick my time</button>
         <p class="micro center" style="margin-top:10px">We'll use this to send your call details and follow up about your call.</p>
+        </div>
         <div class="err" role="alert"></div>
       </form>
       <button class="back" type="button">&larr; Back</button>
@@ -100,5 +106,5 @@
 
 <footer><div class="wrap">&copy; 2026 Unstoppable 365 &middot; <a href="https://unstoppable365.com/the-unstoppable-mfp-terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a> &middot; <a href="https://unstoppable365.com/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a><br>Individual results vary.</div></footer>
 
-<script src="u365/js/funnel.js"></script>
+<script src="u365/js/funnel.js?v=2"></script>
 <script>document.querySelectorAll(".ba-more").forEach(b=>b.addEventListener("click",()=>{const g=document.querySelector(".ba");g.dataset.collapsed="0";b.remove();}));</script></body></html>
